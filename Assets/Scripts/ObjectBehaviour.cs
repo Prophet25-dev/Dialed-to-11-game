@@ -8,9 +8,11 @@ public class ObjectBehaviour : MonoBehaviour
     [SerializeField] Vector3 target;
     Vector3 dir;
     [SerializeField] Rigidbody rb;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         target = Camera.main.transform.position + new Vector3(0, 2);
         dir = target - transform.position;
         rb.AddForce(dir.normalized * speed, ForceMode.Impulse);

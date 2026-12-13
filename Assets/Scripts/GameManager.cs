@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,12 +8,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject[] objects;
     [SerializeField] Transform objectParent;
     bool canSpawn = true;
-    [SerializeField] float cooldownTime;
+    public bool gameOver = false;
+    [SerializeField] public float cooldownTime;
+    [SerializeField] Transform restartScreen;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Physics.gravity = Vector3.down;
         Physics.gravity *= gravityModifier;
+
+        Time.timeScale = 1;
 
         
     }
@@ -24,6 +30,12 @@ public class GameManager : MonoBehaviour
         {
             StartCoroutine(CoolDown());
         }
+        if (gameOver)
+        {
+            Time.timeScale = 0;
+            restartScreen.gameObject.SetActive(true);
+        }
+        cooldownTime = Mathf.Clamp(cooldownTime, 0.2f, 2f);
     }
 
     void SpawnObject(int objToSpawn)
@@ -44,4 +56,15 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(cooldownTime);
         canSpawn = true;
     }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void MainMenu()
+    {
+        SceneManager.LoadScene("Main Menu");
+    }
+
+
 }
